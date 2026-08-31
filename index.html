@@ -624,12 +624,11 @@
     [bridesRow, groomRow].forEach(function (row) { partyIo.observe(row); });
 
     /* ---------------------------------------------------------
-       7. Maps — device-aware "Get directions" + embed
+       7. Maps — "Get directions" (always opens Google Maps)
        --------------------------------------------------------- */
-    var isApple = (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) || /iPhone|iPad|iPod/.test(navigator.userAgent);
     document.querySelectorAll('.directions[data-address]').forEach(function (a) {
       var addr = encodeURIComponent(a.dataset.address);
-      a.href = isApple ? 'https://maps.apple.com/?q=' + addr : 'https://www.google.com/maps/search/?api=1&query=' + addr;
+      a.href = 'https://www.google.com/maps/search/?api=1&query=' + addr;
     });
 
     /* ---------------------------------------------------------
